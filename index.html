@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giriş</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:black;color:white;font-family:Arial;text-align:center}
+.hidden{display:none}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+img{max-width:85%;border-radius:15px;box-shadow:0 0 25px red}
+.flags{position:absolute;top:10px;display:flex;gap:10px}
+.flags img{width:60px}
+.eyes{position:absolute;top:70px;font-size:40px}
+button{padding:15px 30px;margin:10px;font-size:18px;border:none;border-radius:10px;cursor:pointer}
+.yes{background:green;color:white}
+.no{background:red;color:white}
+.shake{animation:shake .1s infinite}
+@keyframes shake{0%{transform:translate(2px,2px)}50%{transform:translate(-2px,-2px)}100%{transform:translate(2px,2px)}}
+.logo{width:220px;background:white;padding:10px}
+</style>
+</head>
+<body>
+
+<audio id="scream" src="https://www.soundjay.com/human/sounds/scream-01.mp3"></audio>
+<audio id="laugh" src="https://www.soundjay.com/human/sounds/laugh-01.mp3"></audio>
+
+<section id="intro">
+<div class="flags">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Tajikistan.svg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Tajikistan.svg">
+</div>
+<div class="eyes">👀 👀</div>
+<img src="giris.jpg">
+<h2>Bu saytda siz Furkan haqqında gizli məlumatları öyrənəcəksiniz</h2>
+<h3>Sizcə Furkan peyserdi?</h3>
+<button class="yes" onclick="yes()">Bəli</button>
+<button class="no" onclick="no()">Xeyr</button>
+</section>
+
+<section id="info1" class="hidden">
+<img src="usaqlik.jpg">
+<p>Uşaqlıq dövrü</p>
+<button class="yes" onclick="next1()">Davam et</button>
+</section>
+
+<section id="info2" class="hidden">
+<img src="sonra.jpg">
+<p>Sonrakı mərhələ</p>
+<button class="yes" onclick="rehab()">Son</button>
+</section>
+
+<section id="rehab" class="hidden">
+<img src="logo.png" class="logo">
+<h2>“İnsan ol” Reabilitasiya Mərkəzi</h2>
+<p>Xırdalan şəhəri</p>
+<b>www.insanol.com</b>
+</section>
+
+<script>
+function no(){
+ const s=document.getElementById('scream');
+ s.currentTime=0; s.play();
+ document.body.classList.add('shake');
+ setTimeout(()=>document.body.classList.remove('shake'),2000);
+}
+function yes(){
+ const l=document.getElementById('laugh');
+ l.currentTime=0; l.play();
+ setTimeout(()=>{
+  intro.classList.add('hidden');
+  info1.classList.remove('hidden');
+ },2000);
+}
+function next1(){info1.classList.add('hidden');info2.classList.remove('hidden');}
+function rehab(){info2.classList.add('hidden');document.getElementById('rehab').classList.remove('hidden');}
+</script>
+</body>
+</html>
